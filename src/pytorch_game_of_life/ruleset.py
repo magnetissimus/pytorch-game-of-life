@@ -1,6 +1,6 @@
-from torch import Tensor
 import torch.nn.functional as F
-from .conv_utils import get_kernel
+from torch import Tensor
+from pytorch_game_of_life.conv_utils import get_kernel
 
 
 def rule_neighbors(grid: Tensor) -> Tensor:
@@ -15,7 +15,10 @@ def rule_neighbors(grid: Tensor) -> Tensor:
         for each cell after applying convolution with the Game of Life kernel.
     """
     kernel = get_kernel()
-    return F.conv2d(grid, kernel, padding=1).squeeze()
+    if grid.dim() == 2:
+        grid = grid.unsqueeze(0).unsqueeze(0)
+    result = F.conv2d(grid, kernel, padding=1)
+    return result.squeeze(0).squeeze(0)  # Only remove batch and channel dims
 
 
 def rule_survive(grid: Tensor, neighbors: Tensor) -> Tensor:
@@ -48,3 +51,13 @@ def rule_birth(grid: Tensor, neighbors: Tensor) -> Tensor:
         that will be born in the next generation.
     """
     return (grid.squeeze() == 0) & (neighbors == 3)
+
+
+def game_of_life_step(grid: Tensor) -> Tensor:
+    grid = grid.float()
+    if grid.dim() == 2:
+        grid = grid.unsqueeze(0).unsqueeze(0)
+    neighbors = rule_neighbors(grid)
+    survive = rule_survive(grid, neighbors)
+    birth = rule_birth(grid, neighbors)
+    return (survive | birth).float()
