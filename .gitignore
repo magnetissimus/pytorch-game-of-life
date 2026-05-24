@@ -23,6 +23,7 @@ wheels/
 share/python-wheels/
 *.egg-info/
 .installed.cfg
+uv.lock
 *.egg
 MANIFEST
 
@@ -147,6 +148,9 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# vscode
+.vscode/
+
 # Environments
 .env
 .envrc
@@ -216,3 +220,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# pytorch model
+*.pt
+data/
