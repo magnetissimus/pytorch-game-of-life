@@ -6,17 +6,49 @@
 # WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
 
-from PySide6.QtCore import QCoreApplication, QMetaObject, QRect
+from PySide6.QtCore import (
+    QCoreApplication,
+    QDate,
+    QDateTime,
+    QLocale,
+    QMetaObject,
+    QObject,
+    QPoint,
+    QRect,
+    QSize,
+    QTime,
+    QUrl,
+    Qt,
+)
+from PySide6.QtGui import (
+    QBrush,
+    QColor,
+    QConicalGradient,
+    QCursor,
+    QFont,
+    QFontDatabase,
+    QGradient,
+    QIcon,
+    QImage,
+    QKeySequence,
+    QLinearGradient,
+    QPainter,
+    QPalette,
+    QPixmap,
+    QRadialGradient,
+    QTransform,
+)
 from PySide6.QtWidgets import (
+    QApplication,
     QDoubleSpinBox,
     QFormLayout,
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QMainWindow,
     QMenuBar,
     QPushButton,
     QSizePolicy,
-    QSpacerItem,
     QSpinBox,
     QStatusBar,
     QVBoxLayout,
@@ -41,12 +73,11 @@ class Ui_MainWindow:
         self.gridLayout.addWidget(self.widget, 0, 0, 1, 1)
 
         self.verticalLayout_2 = QVBoxLayout()
-        self.verticalLayout_2.setObjectName("verticalLayout_2")
-        self.verticalSpacer = QSpacerItem(
-            20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding
-        )
+        self.verticalLayout_2.setObjectName(u"verticalLayout_2")
+        self.widget_drag_dop = QWidget(self.centralwidget)
+        self.widget_drag_dop.setObjectName(u"widget_drag_dop")
 
-        self.verticalLayout_2.addItem(self.verticalSpacer)
+        self.verticalLayout_2.addWidget(self.widget_drag_dop)
 
         self.button_random = QPushButton(self.centralwidget)
         self.button_random.setObjectName("button_random")

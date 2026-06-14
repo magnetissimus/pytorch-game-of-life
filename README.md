@@ -46,5 +46,6 @@ python -m pytorch_game_of_life
 
 ## Revision History
 
+- **1.1.0**: Added drag and drop of known patterns
 - **1.0.0**: Added MVVM GUI architecture with interactive controls
 - **0.1.0**: Initial version with PyTorch ruleset implementation

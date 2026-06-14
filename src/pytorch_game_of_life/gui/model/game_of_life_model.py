@@ -1,5 +1,4 @@
 from __future__ import annotations
-from typing import Optional
 from PySide6.QtCore import QObject, Signal, QThread, QMetaObject, Qt, Q_ARG
 import numpy as np
 import numpy.typing as npt
@@ -56,9 +55,9 @@ class GameOfLifeModel(QObject):
         self.cell_size = cell_size
         self.grid: npt.NDArray[np.bool_] = np.zeros((self.rows, self.cols), dtype=bool)
         self.grid_updated.emit(self.grid, self.cell_size)
-        self._simulation_thread: Optional[QThread] = None
-        self._simulation_worker: Optional[SimulationWorker] = None
-        self._current_interval_ms: int = 1000
+        self._simulation_thread: QThread | None = None
+        self._simulation_worker: SimulationWorker | None = None
+        self._current_interval_ms = 100
 
     def set_cell_size(self, cell_size: int) -> None:
         """
@@ -124,7 +123,7 @@ class GameOfLifeModel(QObject):
         self.worker_thread.finished.connect(self.worker_thread.deleteLater)
         self.worker_thread.start()
 
-    def start_simulation(self, interval_ms: Optional[int] = None) -> None:
+    def start_simulation(self, interval_ms: int | None = None) -> None:
         """
         Start the simulation with the specified interval.
 

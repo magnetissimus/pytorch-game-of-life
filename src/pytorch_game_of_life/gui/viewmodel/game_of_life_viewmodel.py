@@ -2,9 +2,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 import numpy as np
 from PySide6.QtCore import QObject, Signal
+from pytorch_game_of_life.gui.view.patterns import PATTERNS
 
 if TYPE_CHECKING:
-    from .game_of_life_model import GameOfLifeModel
+    from pytorch_game_of_life.gui.model.game_of_life_model import GameOfLifeModel
 
 
 class GameOfLifeViewModel(QObject):
@@ -86,7 +87,7 @@ class GameOfLifeViewModel(QObject):
         """
         if value > 0:
             interval_ms = max(1, int(1000 / value))
-            self.model.start_simulation(interval_ms)
+            self.model.set_simulation_interval(interval_ms)
         else:
             self.model.stop_simulation()
 
@@ -114,3 +115,13 @@ class GameOfLifeViewModel(QObject):
     def on_clear_clicked(self) -> None:
         """Clear the grid."""
         self.model.clear_grid()
+
+    def place_pattern(self, pattern_name, row, col):
+        pattern = PATTERNS[pattern_name]
+        pattern_rows, pattern_cols = pattern.shape
+        for r in range(pattern_rows):
+            for c in range(pattern_cols):
+                grid_row = row + r
+                grid_col = col + c
+                if 0 <= grid_row < self.model.rows and 0 <= grid_col < self.model.cols:
+                    self.model.set_pixel(grid_row, grid_col, pattern[r, c])

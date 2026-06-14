@@ -11,7 +11,7 @@ class TestSimulationWorker(unittest.TestCase):
     def test_init_default(self):
         """Test initialization with default interval."""
         worker = SimulationWorker()
-        self.assertEqual(worker.interval_ms, 1000)
+        self.assertEqual(worker.interval_ms, 100)
         self.assertIsNone(worker._timer)
         self.assertFalse(worker._running)
 

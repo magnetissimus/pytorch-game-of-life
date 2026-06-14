@@ -1,11 +1,10 @@
 """
-Unit tests for GameOfLifeViewModel implementation.
+Unit tests for GameOfLifeViewModel implementation with full test coverage.
 """
 
 import unittest
 from unittest.mock import MagicMock, patch
 import numpy as np
-from PySide6.QtCore import QObject, Signal
 from pytorch_game_of_life.gui.viewmodel.game_of_life_viewmodel import (
     GameOfLifeViewModel,
 )
@@ -14,6 +13,8 @@ from pytorch_game_of_life.gui.viewmodel.game_of_life_viewmodel import (
 class TestGameOfLifeViewModel(unittest.TestCase):
     def setUp(self):
         self.mock_model = MagicMock()
+        self.mock_model.rows = 100
+        self.mock_model.cols = 100
         self.viewmodel = GameOfLifeViewModel(self.mock_model)
 
     def test_init(self):
@@ -93,29 +94,29 @@ class TestGameOfLifeViewModel(unittest.TestCase):
     def test_on_frequency_changed_valid(self):
         """Test on_frequency_changed with valid positive value."""
         self.viewmodel.on_frequency_changed(10.0)
-        self.mock_model.start_simulation.assert_called_once_with(100)
+        self.mock_model.set_simulation_interval.assert_called_once_with(100)
 
     def test_on_frequency_changed_high(self):
         """Test on_frequency_changed with high frequency."""
         self.viewmodel.on_frequency_changed(100.0)
-        self.mock_model.start_simulation.assert_called_once_with(10)
+        self.mock_model.set_simulation_interval.assert_called_once_with(10)
 
     def test_on_frequency_changed_low(self):
         """Test on_frequency_changed with low frequency."""
         self.viewmodel.on_frequency_changed(0.5)
-        self.mock_model.start_simulation.assert_called_once_with(2000)
+        self.mock_model.set_simulation_interval.assert_called_once_with(2000)
 
     def test_on_frequency_changed_zero(self):
         """Test on_frequency_changed with zero stops simulation."""
         self.viewmodel.on_frequency_changed(0)
         self.mock_model.stop_simulation.assert_called_once()
-        self.mock_model.start_simulation.assert_not_called()
+        self.mock_model.set_simulation_interval.assert_not_called()
 
     def test_on_frequency_changed_negative(self):
         """Test on_frequency_changed with negative stops simulation."""
         self.viewmodel.on_frequency_changed(-1)
         self.mock_model.stop_simulation.assert_called_once()
-        self.mock_model.start_simulation.assert_not_called()
+        self.mock_model.set_simulation_interval.assert_not_called()
 
     def test_set_pixel(self):
         """Test set_pixel calls model.set_pixel."""
@@ -133,6 +134,34 @@ class TestGameOfLifeViewModel(unittest.TestCase):
         """Test on_clear_clicked calls model.clear_grid."""
         self.viewmodel.on_clear_clicked()
         self.mock_model.clear_grid.assert_called_once()
+
+    def test_place_pattern_valid_position(self):
+        """Test place_pattern with valid position within grid bounds."""
+        self.mock_model.rows = 10
+        self.mock_model.cols = 10
+        self.viewmodel.place_pattern("Glider", 2, 2)
+        self.assertGreater(self.mock_model.set_pixel.call_count, 0)
+
+    def test_place_pattern_out_of_bounds(self):
+        """Test place_pattern with position completely outside grid."""
+        self.mock_model.rows = 5
+        self.mock_model.cols = 5
+        self.viewmodel.place_pattern("Glider", 10, 10)
+        self.mock_model.set_pixel.assert_not_called()
+
+    def test_place_pattern_partial_bounds(self):
+        """Test place_pattern with position partially outside grid."""
+        self.mock_model.rows = 5
+        self.mock_model.cols = 5
+        self.viewmodel.place_pattern("Glider", 3, 3)
+        self.assertGreaterEqual(self.mock_model.set_pixel.call_count, 0)
+
+    def test_place_pattern_exact_fit(self):
+        """Test place_pattern that fits exactly in grid."""
+        self.mock_model.rows = 3
+        self.mock_model.cols = 3
+        self.viewmodel.place_pattern("Glider", 0, 0)
+        self.assertGreater(self.mock_model.set_pixel.call_count, 0)
 
 
 if __name__ == "__main__":

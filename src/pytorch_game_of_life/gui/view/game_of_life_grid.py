@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 import numpy as np
 import numpy.typing as npt
 from PySide6.QtWidgets import QWidget
@@ -18,10 +18,11 @@ class GameOfLifeGrid(QWidget):
     """
 
     pixel_clicked = Signal(int, int, bool)
+    pattern_placed = Signal(str, int, int)
 
     def __init__(
         self,
-        parent: Optional[QWidget],
+        parent: QWidget | None,
         rows: int = 100,
         cols: int = 100,
         cell_size: int = 5,
@@ -42,7 +43,8 @@ class GameOfLifeGrid(QWidget):
         self.cell_size = cell_size
         self.setFixedSize(cols * cell_size, rows * cell_size)
         self.setMouseTracking(True)
-        self._drag_button: Optional[Qt.MouseButton] = None
+        self._drag_button: Qt.MouseButton | None = None
+        self.setAcceptDrops(True)
 
     def set_grid(self, grid: np.ndarray, cell_size: int) -> None:
         """
@@ -54,6 +56,7 @@ class GameOfLifeGrid(QWidget):
         """
         if grid.ndim != 2:
             return
+
         self.grid = grid
         self.cell_size = cell_size
         self.rows = grid.shape[0]
@@ -148,3 +151,18 @@ class GameOfLifeGrid(QWidget):
             value = self._drag_button == Qt.MouseButton.LeftButton
             if self.grid[row, col] != value:
                 self.pixel_clicked.emit(row, col, value)
+
+    def dragEnterEvent(self, event):
+        if event.mimeData().hasText():
+            event.acceptProposedAction()
+
+    def dropEvent(self, event):
+        if event.mimeData().hasText():
+            pattern_name = event.mimeData().text()
+            pos = event.position()
+            col = int(pos.x() // self.cell_size)
+            row = int(pos.y() // self.cell_size)
+            self.pattern_placed.emit(pattern_name, row, col)
+            event.acceptProposedAction()
+        else:
+            event.ignore()
