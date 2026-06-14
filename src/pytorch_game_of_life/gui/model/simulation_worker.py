@@ -1,5 +1,4 @@
 from __future__ import annotations
-from typing import Optional
 from PySide6.QtCore import QObject, Signal, QTimer, Slot
 
 
@@ -8,7 +7,7 @@ class SimulationWorker(QObject):
 
     step_requested = Signal()
 
-    def __init__(self, interval_ms: int = 1000) -> None:
+    def __init__(self, interval_ms: int = 100) -> None:
         """
         Initialize the simulation worker.
 
@@ -17,7 +16,7 @@ class SimulationWorker(QObject):
         """
         super().__init__(None)
         self.interval_ms = interval_ms
-        self._timer: Optional[QTimer] = None
+        self._timer: QTimer | None = None
         self._running: bool = False
 
     def run(self) -> None:

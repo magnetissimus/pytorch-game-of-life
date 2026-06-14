@@ -48,7 +48,7 @@ class TestGameOfLifeModel(unittest.TestCase):
         self.assertEqual(model.rows, 100)
         self.assertEqual(model.cols, 100)
         self.assertEqual(model.cell_size, 5)
-        self.assertEqual(model._current_interval_ms, 1000)
+        self.assertEqual(model._current_interval_ms, 100)
         self.assertEqual(model.grid.shape, (100, 100))
         self.assertFalse(model.grid.any())
 
@@ -57,7 +57,7 @@ class TestGameOfLifeModel(unittest.TestCase):
         self.assertEqual(self.model.rows, 10)
         self.assertEqual(self.model.cols, 10)
         self.assertEqual(self.model.cell_size, 5)
-        self.assertEqual(self.model._current_interval_ms, 1000)
+        self.assertEqual(self.model._current_interval_ms, 100)
         self.assertEqual(self.model.grid.shape, (10, 10))
 
     def test_clear_grid(self):
@@ -251,7 +251,7 @@ class TestGameOfLifeModel(unittest.TestCase):
 
             self.model.start_simulation(None)
 
-            mock_worker_class.assert_called_once_with(1000)
+            mock_worker_class.assert_called_once_with(100)
 
     def test_stop_simulation_running(self):
         """Test stopping simulation when running."""

@@ -7,10 +7,10 @@ from unittest.mock import MagicMock, patch
 
 
 class TestMainApplication(unittest.TestCase):
-    @patch('pytorch_game_of_life.gui.__main__.QApplication')
-    @patch('pytorch_game_of_life.gui.__main__.GameOfLifeModel')
-    @patch('pytorch_game_of_life.gui.__main__.GameOfLifeViewModel')
-    @patch('pytorch_game_of_life.gui.__main__.MainWindow')
+    @patch('pytorch_game_of_life.__main__.QApplication')
+    @patch('pytorch_game_of_life.__main__.GameOfLifeModel')
+    @patch('pytorch_game_of_life.__main__.GameOfLifeViewModel')
+    @patch('pytorch_game_of_life.__main__.MainWindow')
     def test_run_application(
         self, mock_main_window, mock_viewmodel, mock_model, mock_qapp
     ):
@@ -28,7 +28,7 @@ class TestMainApplication(unittest.TestCase):
         mock_window_instance = MagicMock()
         mock_main_window.return_value = mock_window_instance
 
-        from pytorch_game_of_life.gui import __main__
+        from pytorch_game_of_life import __main__
 
         result = __main__.run_application()
 
@@ -41,10 +41,10 @@ class TestMainApplication(unittest.TestCase):
         mock_model_instance.cleanup.assert_called_once()
         self.assertEqual(result, 0)
 
-    @patch('pytorch_game_of_life.gui.__main__.QApplication')
-    @patch('pytorch_game_of_life.gui.__main__.GameOfLifeModel')
-    @patch('pytorch_game_of_life.gui.__main__.GameOfLifeViewModel')
-    @patch('pytorch_game_of_life.gui.__main__.MainWindow')
+    @patch('pytorch_game_of_life.__main__.QApplication')
+    @patch('pytorch_game_of_life.__main__.GameOfLifeModel')
+    @patch('pytorch_game_of_life.__main__.GameOfLifeViewModel')
+    @patch('pytorch_game_of_life.__main__.MainWindow')
     def test_run_application_non_zero_exit(
         self, mock_main_window, mock_viewmodel, mock_model, mock_qapp
     ):
@@ -62,7 +62,7 @@ class TestMainApplication(unittest.TestCase):
         mock_window_instance = MagicMock()
         mock_main_window.return_value = mock_window_instance
 
-        from pytorch_game_of_life.gui import __main__
+        from pytorch_game_of_life import __main__
 
         result = __main__.run_application()
 
